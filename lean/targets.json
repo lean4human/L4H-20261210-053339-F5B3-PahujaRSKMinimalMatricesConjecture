@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053339-F5B3-PahujaRSKMinimalMatricesConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every partition $\\lambda$ with exactly $n$ parts, every minimal matrix $M=(m_{ij})$ of RSK shape $\\lambda$ is symmetric and Hankel. In other words, $m_{ij}=m_{ji}$ for all $1\\le i,j\\le n$, and there exist integers $s_2,\\ldots,s_{2n}$ such that $m_{ij}=s_{i+j}$ for all $1\\le i,j\\le n$.",
+          "title": "Pahuja’s Conjecture 1.1 on minimal matrices of fixed RSK shape",
+          "value": "The conjecture asks which matrix symmetries are forced when the inversion count is minimized at a prescribed RSK shape and at the smallest square size compatible with that shape."
+        },
+        "zh": {
+          "statement": "对任意恰有 $n$ 个部分的分拆 $\\lambda$，每个 RSK 形状为 $\\lambda$ 的最小矩阵 $M=(m_{ij})$ 都是对称矩阵和 Hankel 矩阵。也就是说，对任意 $1\\le i,j\\le n$ 都有 $m_{ij}=m_{ji}$，且存在整数 $s_2,\\ldots,s_{2n}$，使得对任意 $1\\le i,j\\le n$ 都有 $m_{ij}=s_{i+j}$。",
+          "title": "Pahuja 猜想 1.1（固定 RSK 形状下逆序数最小的矩阵）",
+          "value": "在固定 RSK 形状并取与该形状相容的最小方阵尺寸时，猜想问逆序数最小化是否必然产生对称性与 Hankel 结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nimisha Pahuja"
+        ],
+        "locator": "§1, p. 2, Conjecture 1.1 and the preceding paragraph defining minimality. The conjecture is restated in §4, pp. 8–9.",
+        "path": "README.md",
+        "prior_credit": "Pahuja posed the conjecture and proved the two-row case in Theorem 4.1. TrureTuring contributors refuted the full conjecture at the fixed declaration cited below by proving that no minimizer of shape (8, 8, 1, 1) is Hankel. The symmetry clause remains a separate question.",
+        "revision": "3cf928b00d073ac9ae56923902052d3f4da2d1eb",
+        "sha256": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba"
+      },
+      "state": "preparing",
+      "target_digest": "69089b39312a96ea8369780e87fffaaf14226db73968dfc51b309445fd41dc2a"
+    }
+  }
 }
