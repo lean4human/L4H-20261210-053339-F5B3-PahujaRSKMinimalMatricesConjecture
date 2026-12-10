@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean-only size zero forces an empty list and an empty matrix. Both entrywise conclusions hold, with the constant-zero Hankel witness.",
+      "clause": "partition-and-matrices",
+      "conclusion": "The quantified matrix satisfies the two structural conclusions once the partition and minimum conditions hold.",
+      "definitions": "The Lean predicate requires length n, positive parts, and pairwise weak decrease. A matrix is a map from two finite indices to Nat.",
+      "dependencies": "List membership and Pairwise express the partition conditions. Fin n fixes the indices for every quantified matrix.",
+      "hypotheses": "The partition predicate gates the claim and the function type fixes both dimensions and the nonnegative integer entry domain.",
+      "nonvacuity": "For example, the one-entry matrix with entry 1 has shape (1) and zero inversions, so it satisfies both hypotheses.",
+      "quantifiers": "The conjecture quantifies universally over the size n, the partition with exactly n parts, and each matrix at that size.",
+      "scope_and_credit": "The prescribed square size follows Pahuja’s §1 restriction on page 2. The paper’s partition convention is on pages 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero entry supplies no letters. The empty matrix supplies the empty word, and a one-cell matrix repeats its only label.",
+      "clause": "matrix-biword",
+      "conclusion": "The resulting list is the bottom row of the matrix biword with each column label decreased by one.",
+      "definitions": "The two finRange traversals realize lexicographic order. The insertion word stores the second label of each repeated pair.",
+      "dependencies": "The bottom list is sufficient for the insertion tableau because the top labels enter its partner only during recording.",
+      "hypotheses": "The multiplicity M i j is a natural number, so the repeated list has exactly the length of the corresponding entry.",
+      "nonvacuity": "Any positive entry contributes letters, including the one-cell matrix with entry 1, which contributes one letter.",
+      "quantifiers": "Every pair of row and column indices is traversed, in row order and then column order within the row.",
+      "scope_and_credit": "Section 3 on pages 5–6 specifies the lexicographic biword and §3.1 on pages 6–7 identifies the inserted labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal letters stay in their row under this comparison. An insertion below the last row creates a new one.",
+      "clause": "row-insertion",
+      "conclusion": "The no-bump case appends at the end of the row. The bumped value otherwise enters the next row by the same rule.",
+      "definitions": "The recursive row step retains entries up to the first y strictly larger than x, then substitutes x and returns y.",
+      "dependencies": "The insertion tableau uses the matrix reading word and the natural order. Its row lengths suffice to recover matrix shape.",
+      "hypotheses": "The tableaux start empty and the inputs are ordered column labels. Adding one to all labels preserves the strict comparisons.",
+      "nonvacuity": "The word from a matrix with a single entry of size 2 in one cell inserts two equal letters and yields one row of length 2.",
+      "quantifiers": "The left fold inserts every letter in order, and each bump moves one displaced entry down to the next row.",
+      "scope_and_credit": "The procedure follows Pahuja §3.1, pages 6–7, including the weak row convention and use of the bottom labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matrix has empty shape. For a one-cell matrix with positive entry a, the shape consists of the single part a.",
+      "clause": "rsk-shape",
+      "conclusion": "The match with lam is equality of ordered row-length lists, which is the common shape of the two RSK tableaux in the paper.",
+      "definitions": "The function applies List.length to the ordered list of rows after inserting all bottom labels of the biword.",
+      "dependencies": "The reading word and row insertion supply the tableau. Section 3.1 establishes that recording produces the same shape.",
+      "hypotheses": "The tableau comes from the specified matrix RSK convention. Matching the prescribed shape is a separate equality in minimality.",
+      "nonvacuity": "For each positive partition in the domain, a semistandard tableau with row i filled with i gives a pair of that shape for inverse RSK.",
+      "quantifiers": "The shape is defined for every matrix and keeps one row length for each row of the insertion tableau in row order.",
+      "scope_and_credit": "The matrix RSK shape is introduced on page 1 and defined via the common shape of P and Q in §3.1, pages 6–7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs sharing a row or column fail a strict inequality. For sizes zero and one no pair contributes to the sum.",
+      "clause": "inversion-count",
+      "conclusion": "The sum agrees with Definition 3.1 because l < j is j > l and zero entries contribute zero automatically.",
+      "definitions": "The product of the two entries counts pairs of occurrences at those positions. Lean uses l for the displayed ell index.",
+      "dependencies": "The cost uses finite sums of natural products and depends solely on the entries and index order, with shape tested separately.",
+      "hypotheses": "The natural entry domain makes all products nonnegative. The explicit index bounds in the display correspond to the Fin n type.",
+      "nonvacuity": "At size two, putting ones in the two off-diagonal positions and zeros elsewhere gives a pair counted by the strict inequalities.",
+      "quantifiers": "Four matrix indices are summed over the same finite size, with a nonzero contribution possible only for i < k and l < j.",
+      "scope_and_credit": "The formula represents Pahuja §3, Definition 3.1, page 6, with both bounds made explicit and no change in orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one every admissible matrix has cost zero. At size zero the unique empty matrix has empty shape and cost zero.",
+      "clause": "fixed-shape-minimality",
+      "conclusion": "The comparison uses weak inequality in the direction I(M) at most I(M prime), so all tied minimizers are covered.",
+      "definitions": "Minimal means that M has the prescribed shape and attains the least inversion count in that entire shape class.",
+      "dependencies": "The restriction uses the row-length shape and the cost uses the four-index inversion sum, both defined within the target.",
+      "hypotheses": "The type fixes the competitor size and entry domain. The equality with lam restricts the shape of both M and all competitors.",
+      "nonvacuity": "Inverse RSK gives a matrix for each prescribed positive partition, and the natural-valued cost attains a minimum in each nonempty class.",
+      "quantifiers": "For each M, the comparison is universal over every M prime of the same square size, conditional on its shape being lam.",
+      "scope_and_credit": "This is the minimizing class in Pahuja’s paragraph immediately before Conjecture 1.1, §1, page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an equal pair of indices the equality is reflexive. At size zero the index pair does not exist.",
+      "clause": "symmetry",
+      "conclusion": "The left conjunct asserts equality for every pair, matching the first clause of the conjecture for every minimizer.",
+      "definitions": "Symmetric means that the entry in row i and column j is identical to the transposed entry in row j and column i.",
+      "dependencies": "The two indices use the target matrix type Fin n. This conjunct is written explicitly even though the Hankel condition implies it.",
+      "hypotheses": "Both the n-part partition predicate and minimization at that same shape are in force for the entrywise assertion.",
+      "nonvacuity": "Positive-size minimizers exist, so the index equalities impose a condition beyond an empty-matrix case.",
+      "quantifiers": "The outer universal quantifiers bind n, lam and M. The first conjunct quantifies over every ordered pair of indices.",
+      "scope_and_credit": "Pahuja states symmetry on page 2 and repeats it on page 8. The fixed upstream disproof uses the Hankel conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive n only indices zero through 2n minus 2 are read from the total Lean witness. At size zero any witness works.",
+      "clause": "hankel",
+      "conclusion": "If paper indices equal Lean indices plus one, the paper parameter at index k + 2 is the Lean witness value at k.",
+      "definitions": "The dependence solely on the sum of row and column indices is the anti-diagonal constancy that defines a Hankel matrix.",
+      "dependencies": "The finite integer sequence extends to a total function by arbitrary values outside the used range. Restriction in the other direction recovers the paper sequence.",
+      "hypotheses": "The matrix domain and fixed-shape minimality carry into this second conjunct. The witness values have integer type.",
+      "nonvacuity": "At size one the only required witness value is the matrix entry. At size four the fixed disproof supplies an actual minimizer.",
+      "quantifiers": "For each minimal M the target asks for one integer-valued witness that works simultaneously for all pairs of indices.",
+      "scope_and_credit": "Pahuja’s second clause appears on pages 2 and 9. TrureTuring’s fixed result refutes the conjunction through this clause for shape (8, 8, 1, 1).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "74ba0c6689a71a211c1ddb55c5cbbc0623c513b9a1f01ed6f4bac7535a0d1b2d",
+  "repository": "lean4human/L4H-20261210-053339-F5B3-PahujaRSKMinimalMatricesConjecture",
+  "reviewer_operation": "site-review-55YhCxcnm5Oe3l7Ef69Nh8EFN-WoJYZAy7lldEyszB8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and both publication translations retain the square size, positive partition parts, nonnegative entries, lexicographic biword, strict bumping, insertion shape, and inversion sum of Pahuja’s version 1. Minimality compares all matrices of that size and shape. The target requires symmetry and a single anti-diagonal integer witness for each minimizer, exactly as in Conjecture 1.1. The zero-size Lean extension has a vacuous pair of conclusions and cannot affect the conjecture.",
+  "source_digest": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba",
+  "target_id": "proposition"
+}
