@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer and let $\\lambda=(\\lambda_1,\\ldots,\\lambda_n)$ satisfy $\\lambda_1\\ge\\cdots\\ge\\lambda_n>0$. Use $n\\times n$ matrices with nonnegative integer entries.",
+      "id": "partition-and-matrices",
+      "lean_fragment": "def PahujaIsPartitionN (n : Nat) (lam : List Nat) : Prop :=\n  lam.length = n ∧ (∀ x ∈ lam, 0 < x) ∧ lam.Pairwise (· ≥ ·)\n\ndef wishpool_target_prop : Prop := ∀ (n : Nat) (lam : List Nat) (M : Fin n → Fin n → Nat),\n  PahujaIsPartitionN n lam → PahujaIsMinimal lam M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the RSK biword of $M$ by listing each pair $(i,j)$ exactly $m_{ij}$ times in lexicographic order.",
+      "id": "matrix-biword",
+      "lean_fragment": "def pahujaReadingWord {n : Nat} (M : Fin n → Fin n → Nat) : List Nat :=\n  (List.finRange n).flatMap (fun i =>\n    (List.finRange n).flatMap (fun j =>\n      List.replicate (M i j) j.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Starting from the empty tableau, row-insert the second entries $j$ in this order. Row insertion replaces the leftmost entry strictly greater than the inserted value and passes the displaced entry to the next row. If there is no greater entry, append the value to the row.",
+      "id": "row-insertion",
+      "lean_fragment": "def pahujaInsertRow : Nat → List Nat → List Nat × Option Nat\n  | x, [] => ([x], none)\n  | x, y :: ys =>\n      if x < y then (x :: ys, some y)\n      else\n        let z := pahujaInsertRow x ys\n        (y :: z.1, z.2)\n\ndef pahujaRowInsert : Nat → List (List Nat) → List (List Nat)\n  | x, [] => [[x]]\n  | x, r :: rs =>\n      let z := pahujaInsertRow x r\n      match z.2 with\n      | none => z.1 :: rs\n      | some y => z.1 :: pahujaRowInsert y rs\n\ndef pahujaInsertionTableau (w : List Nat) : List (List Nat) :=\n  w.foldl (fun T x => pahujaRowInsert x T) []",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The RSK shape is the list of row lengths of the resulting tableau.",
+      "id": "rsk-shape",
+      "lean_fragment": "def pahujaShape {n : Nat} (M : Fin n → Fin n → Nat) : List Nat :=\n  (pahujaInsertionTableau (pahujaReadingWord M)).map List.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I(M)=\\sum_{\\substack{1\\le i<k\\le n\\\\1\\le \\ell<j\\le n}} m_{ij}m_{k\\ell}.",
+      "id": "inversion-count",
+      "lean_fragment": "def pahujaInversions {n : Nat} (M : Fin n → Fin n → Nat) : Nat :=\n  ∑ i : Fin n, ∑ k : Fin n, ∑ j : Fin n, ∑ l : Fin n,\n    if i < k ∧ l < j then M i j * M k l else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $M$ of RSK shape $\\lambda$ is minimal if $I(M)\\le I(M')$ for every nonnegative integer $n\\times n$ matrix $M'$ of RSK shape $\\lambda$.",
+      "id": "fixed-shape-minimality",
+      "lean_fragment": "def PahujaIsMinimal {n : Nat} (lam : List Nat) (M : Fin n → Fin n → Nat) : Prop :=\n  pahujaShape M = lam ∧ ∀ M' : Fin n → Fin n → Nat, pahujaShape M' = lam → pahujaInversions M ≤ pahujaInversions M'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every partition $\\lambda$ with exactly $n$ parts, every minimal matrix $M=(m_{ij})$ of RSK shape $\\lambda$ is symmetric and Hankel. In other words, $m_{ij}=m_{ji}$ for all $1\\le i,j\\le n$",
+      "id": "symmetry",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (n : Nat) (lam : List Nat) (M : Fin n → Fin n → Nat),\n  PahujaIsPartitionN n lam → PahujaIsMinimal lam M →\n    (∀ i j, M i j = M j i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist integers $s_2,\\ldots,s_{2n}$ such that $m_{ij}=s_{i+j}$ for all $1\\le i,j\\le n$.",
+      "id": "hankel",
+      "lean_fragment": "      ∃ s : Nat → Int, ∀ i j, (M i j : Int) = s (i.val + j.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3cf928b00d073ac9ae56923902052d3f4da2d1eb",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full pair of structural assertions with the matrix biword, row insertion, inversion cost, and fixed-shape comparison defined explicitly.",
+      "credit": "Nimisha Pahuja posed Conjecture 1.1 and proved its two-row case in Theorem 4.1. TrureTuring contributors supplied the later formal disproof through the Hankel clause.",
+      "motivation": "Pahuja asks what structure is forced when inversions are minimized at a prescribed RSK shape and the square size equals the number of parts.",
+      "statement": "For every partition $\\lambda$ with exactly $n$ parts, every minimal matrix $M=(m_{ij})$ of RSK shape $\\lambda$ is symmetric and Hankel. In other words, $m_{ij}=m_{ji}$ for all $1\\le i,j\\le n$, and there exist integers $s_2,\\ldots,s_{2n}$ such that $m_{ij}=s_{i+j}$ for all $1\\le i,j\\le n$.",
+      "title": "Pahuja’s Conjecture 1.1 on minimal matrices of fixed RSK shape"
+    },
+    "zh": {
+      "contribution": "形式命题保留对称与 Hankel 两项结论，给出矩阵双行字、行插入、逆序数以及固定形状下最小性的定义。",
+      "credit": "Nimisha Pahuja 提出猜想 1.1，并在定理 4.1 中证明两行分拆的情形。TrureTuring 贡献者后来通过 Hankel 子句给出形式化否证。",
+      "motivation": "Pahuja 考察固定 RSK 形状下的逆序数最小化，问方阵边长等于分拆部分数时，所有最小矩阵具有哪些结构。",
+      "statement": "对任意恰有 $n$ 个部分的分拆 $\\lambda$，每个 RSK 形状为 $\\lambda$ 的最小矩阵 $M=(m_{ij})$ 都是对称矩阵和 Hankel 矩阵。也就是说，对任意 $1\\le i,j\\le n$ 都有 $m_{ij}=m_{ji}$，且存在整数 $s_2,\\ldots,s_{2n}$，使得对任意 $1\\le i,j\\le n$ 都有 $m_{ij}=s_{i+j}$。",
+      "title": "Pahuja 猜想 1.1（固定 RSK 形状下逆序数最小的矩阵）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053339-F5B3-PahujaRSKMinimalMatricesConjecture",
+  "review_scope": {
+    "boundary_cases": "The extra Lean case n = 0 is automatic because Fin 0 is empty and the Hankel witness can be constant zero. At n = 1 the equalities hold on the sole entry.",
+    "correspondence": {
+      "conclusion": "Every admissible minimal matrix must be symmetric and admit a single integer witness whose value at each index sum gives the entry.",
+      "correspondence": "Adding one brings both Lean matrix indices into the paper’s range and preserves strict order. Adding two takes a Lean anti-diagonal index to its paper counterpart.",
+      "definitions": "Sections 2–3 supply the partition convention, lexicographic matrix biword, strict bumping of bottom labels, shape, and inversion product sum.",
+      "hypotheses": "The target tests exactly n positive weakly decreasing parts and minimization among all nonnegative integer n by n matrices with the same RSK shape.",
+      "reviewer": "site-review-55YhCxcnm5Oe3l7Ef69Nh8EFN-WoJYZAy7lldEyszB8",
+      "scope": "The frozen affirmative proposition covers both clauses of Conjecture 1.1. Theorem 4.1 covers two rows, and the fixed upstream refutation settles the conjunction via the Hankel assertion.",
+      "source_statement": "Pahuja’s arXiv:2602.14931v1, §1, page 2, states Conjecture 1.1 after defining minimal matrices. Section 4 repeats both clauses on pages 8–9."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines all problem-specific notions within Target.lean. The cited upstream refutation supplies a solution to the negated proposition at its fixed revision.",
+    "domains": "The size is natural, the shape is a list of natural parts, the matrix entries are natural, and the Hankel witness is integer-valued.",
+    "nonvacuity": "The semistandard tableau with row i filled by i yields a pair of each positive target shape for inverse RSK. Natural-number costs attain a minimum on the resulting nonempty class.",
+    "preparer": "site-publication-3cf928b00d073ac9ae56923902052d3f4da2d1eb",
+    "reviewer": "site-review-55YhCxcnm5Oe3l7Ef69Nh8EFN-WoJYZAy7lldEyszB8",
+    "source_sha256": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba",
+    "target_digest": "69089b39312a96ea8369780e87fffaaf14226db73968dfc51b309445fd41dc2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nimisha Pahuja"
+    ],
+    "locator": "§1, p. 2, Conjecture 1.1 and the preceding paragraph defining minimality. The conjecture is restated in §4, pp. 8–9.",
+    "path": "README.md",
+    "prior_credit": "Pahuja posed the conjecture and proved the two-row case in Theorem 4.1. TrureTuring contributors refuted the full conjecture at the fixed declaration cited below by proving that no minimizer of shape (8, 8, 1, 1) is Hankel. The symmetry clause remains a separate question.",
+    "revision": "3cf928b00d073ac9ae56923902052d3f4da2d1eb",
+    "sha256": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba"
+  },
+  "source_digest": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba",
+  "sources": {
+    "README.md": {
+      "sha256": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef pahujaInsertRow : Nat → List Nat → List Nat × Option Nat\n  | x, [] => ([x], none)\n  | x, y :: ys =>\n      if x < y then (x :: ys, some y)\n      else\n        let z := pahujaInsertRow x ys\n        (y :: z.1, z.2)\n\ndef pahujaRowInsert : Nat → List (List Nat) → List (List Nat)\n  | x, [] => [[x]]\n  | x, r :: rs =>\n      let z := pahujaInsertRow x r\n      match z.2 with\n      | none => z.1 :: rs\n      | some y => z.1 :: pahujaRowInsert y rs\n\ndef pahujaInsertionTableau (w : List Nat) : List (List Nat) :=\n  w.foldl (fun T x => pahujaRowInsert x T) []\n\ndef pahujaReadingWord {n : Nat} (M : Fin n → Fin n → Nat) : List Nat :=\n  (List.finRange n).flatMap (fun i =>\n    (List.finRange n).flatMap (fun j =>\n      List.replicate (M i j) j.val))\n\ndef pahujaShape {n : Nat} (M : Fin n → Fin n → Nat) : List Nat :=\n  (pahujaInsertionTableau (pahujaReadingWord M)).map List.length\n\ndef pahujaInversions {n : Nat} (M : Fin n → Fin n → Nat) : Nat :=\n  ∑ i : Fin n, ∑ k : Fin n, ∑ j : Fin n, ∑ l : Fin n,\n    if i < k ∧ l < j then M i j * M k l else 0\n\ndef PahujaIsMinimal {n : Nat} (lam : List Nat) (M : Fin n → Fin n → Nat) : Prop :=\n  pahujaShape M = lam ∧ ∀ M' : Fin n → Fin n → Nat, pahujaShape M' = lam → pahujaInversions M ≤ pahujaInversions M'\n\ndef PahujaIsPartitionN (n : Nat) (lam : List Nat) : Prop :=\n  lam.length = n ∧ (∀ x ∈ lam, 0 < x) ∧ lam.Pairwise (· ≥ ·)\n\ndef wishpool_target_prop : Prop := ∀ (n : Nat) (lam : List Nat) (M : Fin n → Fin n → Nat),\n  PahujaIsPartitionN n lam → PahujaIsMinimal lam M →\n    (∀ i j, M i j = M j i) ∧\n      ∃ s : Nat → Int, ∀ i j, (M i j : Int) = s (i.val + j.val)\n",
+    "state": "preparing",
+    "target_digest": "69089b39312a96ea8369780e87fffaaf14226db73968dfc51b309445fd41dc2a"
+  },
+  "target_id": "proposition"
+}
