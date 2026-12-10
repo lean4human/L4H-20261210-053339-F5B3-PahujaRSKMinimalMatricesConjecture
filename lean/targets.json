@@ -24,6 +24,30 @@
           "value": "在固定 RSK 形状并取与该形状相容的最小方阵尺寸时，猜想问逆序数最小化是否必然产生对称性与 Hankel 结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The extra Lean case n = 0 is automatic because Fin 0 is empty and the Hankel witness can be constant zero. At n = 1 the equalities hold on the sole entry.",
+        "correspondence": {
+          "conclusion": "Every admissible minimal matrix must be symmetric and admit a single integer witness whose value at each index sum gives the entry.",
+          "correspondence": "Adding one brings both Lean matrix indices into the paper’s range and preserves strict order. Adding two takes a Lean anti-diagonal index to its paper counterpart.",
+          "definitions": "Sections 2–3 supply the partition convention, lexicographic matrix biword, strict bumping of bottom labels, shape, and inversion product sum.",
+          "hypotheses": "The target tests exactly n positive weakly decreasing parts and minimization among all nonnegative integer n by n matrices with the same RSK shape.",
+          "reviewer": "site-review-55YhCxcnm5Oe3l7Ef69Nh8EFN-WoJYZAy7lldEyszB8",
+          "scope": "The frozen affirmative proposition covers both clauses of Conjecture 1.1. Theorem 4.1 covers two rows, and the fixed upstream refutation settles the conjunction via the Hankel assertion.",
+          "source_statement": "Pahuja’s arXiv:2602.14931v1, §1, page 2, states Conjecture 1.1 after defining minimal matrices. Section 4 repeats both clauses on pages 8–9."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines all problem-specific notions within Target.lean. The cited upstream refutation supplies a solution to the negated proposition at its fixed revision.",
+        "domains": "The size is natural, the shape is a list of natural parts, the matrix entries are natural, and the Hankel witness is integer-valued.",
+        "evidence": {
+          "audit_sha256": "dd5af3b66a2229a34cb06471dabaa63bf924ba6942c73850dc394462706db4b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "74ba0c6689a71a211c1ddb55c5cbbc0623c513b9a1f01ed6f4bac7535a0d1b2d"
+        },
+        "nonvacuity": "The semistandard tableau with row i filled by i yields a pair of each positive target shape for inverse RSK. Natural-number costs attain a minimum on the resulting nonempty class.",
+        "preparer": "site-publication-3cf928b00d073ac9ae56923902052d3f4da2d1eb",
+        "reviewer": "site-review-55YhCxcnm5Oe3l7Ef69Nh8EFN-WoJYZAy7lldEyszB8",
+        "source_sha256": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba",
+        "target_digest": "69089b39312a96ea8369780e87fffaaf14226db73968dfc51b309445fd41dc2a"
+      },
       "source": {
         "authors": [
           "Nimisha Pahuja"
@@ -34,7 +58,7 @@
         "revision": "3cf928b00d073ac9ae56923902052d3f4da2d1eb",
         "sha256": "ec8920dc9506f9f283231e18eccce5c61e37d8e2ecc91e6fe2211ef1049d4aba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69089b39312a96ea8369780e87fffaaf14226db73968dfc51b309445fd41dc2a"
     }
   }
